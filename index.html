@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>字間 — 國文記憶卡</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="字間首頁">
+        <span class="brand-mark">字</span>
+        <span class="brand-name">字間<span class="brand-dot">.</span><small>漢字記憶所</small></span>
+      </a>
+
+      <div class="side-label">學習空間</div>
+      <nav class="navigation" aria-label="主要導覽">
+        <button class="nav-link active" data-view="study"><span class="nav-icon">◫</span>開始學習<span class="nav-arrow">↗</span></button>
+        <button class="nav-link" data-view="words"><span class="nav-icon">▤</span>我的字庫<span class="nav-count" id="word-count">0</span></button>
+        <button class="nav-link" data-view="editor"><span class="nav-icon">＋</span>新增單字</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="daily-card">
+          <div class="daily-spark">✳</div>
+          <p>每天一點點，<br>讓文字住進心裡。</p>
+          <span id="daily-count">本次已記住 0 個字</span>
+          <div class="daily-track"><i id="daily-track"></i></div>
+        </div>
+        <div class="profile">
+          <div class="avatar">文</div>
+          <div><strong>文字旅人</strong><small>持續累積中</small></div>
+          <span class="profile-menu">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>學習空間</span><b>/</b><strong id="breadcrumb-current">開始學習</strong></div>
+        <div class="topbar-right">
+          <span class="today-date" id="today-date"></span>
+          <button class="top-add" id="top-add"><span>＋</span> 新增單字</button>
+        </div>
+      </header>
+
+      <section class="view active" id="study-view">
+        <div class="study-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> DAILY PRACTICE</div>
+            <h1>今天，讀一個好字。</h1>
+            <p class="subtitle">不求快，只求每個字都真正記得。</p>
+          </div>
+          <div class="streak"><span>✳</span><div><strong id="streak-count">0</strong><small>本次已記住</small></div></div>
+        </div>
+
+        <div class="study-layout">
+          <div class="card-column">
+            <div class="card-meta">
+              <span class="deck-label"><span class="deck-dot"></span> 國文單字</span>
+              <span id="card-position">01 <i>/</i> 08</span>
+            </div>
+            <button class="flashcard" id="flashcard" type="button" aria-label="翻轉記憶卡">
+              <span class="card-face card-front">
+                <span class="paper-grain"></span>
+                <span class="paper-top"><span>字間・國文札記</span><span class="card-index">NO. <b id="paper-index">01</b></span></span>
+                <span class="paper-center">
+                  <span class="word-phonetic" id="front-phonetic">ㄇㄢˋ ㄅㄨˋ ㄐㄧㄥ ㄒㄧㄣ</span>
+                  <span class="word-main" id="front-word">漫不經心</span>
+                  <span class="word-hint">細細讀，慢慢記</span>
+                </span>
+                <span class="paper-bottom"><span>把一個字，讀成自己的。</span><span class="flip-hint"><span>↻</span> 點擊翻面</span></span>
+              </span>
+              <span class="card-face card-back">
+                <span class="paper-grain"></span>
+                <span class="paper-top"><span>字間・字詞箋</span><span class="back-part-of-speech" id="back-pos">副詞</span></span>
+                <span class="back-content">
+                  <span class="back-word" id="back-word">漫不經心</span>
+                  <span class="back-phonetic" id="back-phonetic">ㄇㄢˋ ㄅㄨˋ ㄐㄧㄥ ㄒㄧㄣ</span>
+                  <span class="back-definition" id="back-definition"></span>
+                  <span class="back-divider"></span>
+                  <span class="back-label">相關詞語</span>
+                  <span class="back-related" id="back-related"></span>
+                  <span class="back-label example-label">詞語應用</span>
+                  <span class="back-example" id="back-example"></span>
+                </span>
+                <span class="paper-bottom"><span>讀懂意思，才算真正記住。</span><span class="flip-hint"><span>↻</span> 點擊翻面</span></span>
+              </span>
+            </button>
+            <div class="card-actions">
+              <button class="action-button secondary" id="previous-card" aria-label="上一個單字">← <span>上一個</span></button>
+              <div class="flip-dots" id="flip-dots" aria-label="單字進度"></div>
+              <button class="action-button secondary next-button" id="next-card"><span>下一個</span> →</button>
+            </div>
+            <div class="remember-actions">
+              <button class="remember-button" id="review-again"><span>↺</span> 再複習一次</button>
+              <button class="remember-button remembered" id="remembered"><span>✓</span> 我記住了</button>
+            </div>
+          </div>
+
+          <aside class="study-aside">
+            <div class="aside-intro"><span class="aside-icon">✳</span><span>一點一滴，都是進步</span></div>
+            <h2>學習小記</h2>
+            <p class="aside-copy">每天花幾分鐘，累積自己的文字寶藏。</p>
+            <div class="stats-row">
+              <div><strong id="stat-total">0</strong><span>字庫總數</span></div>
+              <div><strong id="stat-known">0</strong><span>本次記住</span></div>
+            </div>
+            <div class="aside-rule"></div>
+            <div class="aside-tip">
+              <div class="tip-mark">「</div>
+              <p>知之者不如好之者，<br>好之者不如樂之者。</p>
+              <span>— 論語・雍也</span>
+            </div>
+            <button class="manage-link" data-view="words">整理我的字庫 <span>→</span></button>
+          </aside>
+        </div>
+        <footer class="page-footer"><span>讓每個字，都有被記住的地方。</span><span>字間 © 2025</span></footer>
+      </section>
+
+      <section class="view" id="words-view">
+        <div class="page-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> MY COLLECTION</div><h1>我的字庫<span class="heading-count" id="collection-count">0 個字</span></h1><p class="subtitle">收藏每一個想好好記住的字詞。</p></div>
+          <button class="primary-button" id="collection-add">＋ 新增單字</button>
+        </div>
+        <div class="collection-toolbar">
+          <label class="search-box"><span>⌕</span><input id="word-search" type="search" placeholder="搜尋字詞或解釋…" aria-label="搜尋字庫"></label>
+          <span id="collection-summary"></span>
+        </div>
+        <div class="word-grid" id="word-grid"></div>
+        <footer class="page-footer"><span>讓每個字，都有被記住的地方。</span><span>字間 © 2025</span></footer>
+      </section>
+
+      <section class="view" id="editor-view">
+        <div class="page-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR WORDS, YOUR WAY</div><h1 id="editor-title">收進一個新字。</h1><p class="subtitle">寫下你的理解，讓這張字卡真正屬於你。</p></div>
+        </div>
+        <div class="editor-layout">
+          <form class="editor-form" id="word-form">
+            <input id="edit-id" type="hidden">
+            <div class="form-section-title"><span>01</span> 單字資料</div>
+            <div class="form-row word-row">
+              <label class="field"><span>單字 <i>*</i></span><input id="word-input" required maxlength="20" placeholder="例如：豁然開朗"></label>
+              <button class="auto-fill" id="auto-fill" type="button"><span class="auto-spark">✳</span> 自動填入</button>
+            </div>
+            <p class="field-note">輸入字詞後，可從線上維基詞典查找讀音與解釋。</p>
+            <label class="field"><span>注音</span><input id="phonetic-input" maxlength="60" placeholder="例如：ㄏㄨㄛˋ ㄖㄢˊ ㄎㄞ ㄌㄤˇ"></label>
+            <label class="field"><span>詞性</span><input id="pos-input" maxlength="30" placeholder="例如：形容詞、成語"></label>
+            <div class="form-section-title second-section"><span>02</span> 字詞應用</div>
+            <label class="field"><span>字詞解釋</span><textarea id="definition-input" rows="3" maxlength="500" placeholder="這個字詞的意思是…"></textarea></label>
+            <label class="field"><span>相關詞語</span><input id="related-input" maxlength="200" placeholder="以頓號分隔，例如：豁然大悟、恍然大悟"></label>
+            <label class="field"><span>詞語應用</span><textarea id="example-input" rows="3" maxlength="500" placeholder="試著用這個字詞造句…"></textarea></label>
+            <div class="form-actions"><button class="cancel-button" id="cancel-edit" type="button">取消</button><button class="primary-button save-button" type="submit">儲存字卡 <span>→</span></button></div>
+          </form>
+          <aside class="editor-aside">
+            <div class="preview-label">字卡預覽</div>
+            <div class="mini-paper"><span class="mini-brand">字間・國文札記</span><span class="mini-phonetic" id="preview-phonetic">注音會顯示在這裡</span><span class="mini-word" id="preview-word">你的新字</span><span class="mini-rule"></span><span class="mini-definition" id="preview-definition">字詞解釋會顯示在這裡。</span><span class="mini-example" id="preview-example">加入例句，讓記憶更深刻。</span></div>
+            <p class="privacy-note"><span>⌂</span> 你的字卡只儲存在這個瀏覽器裡。</p>
+          </aside>
+        </div>
+        <footer class="page-footer"><span>讓每個字，都有被記住的地方。</span><span>字間 © 2025</span></footer>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
